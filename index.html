@@ -180,6 +180,15 @@ footer a { color: var(--bleu); }
 
 </head>
 <body>
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:10px max(4vw,16px);font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid rgba(128,128,128,.3)}
+.sitebar a{color:inherit;text-underline-offset:3px}
+.sitebar .langs{display:flex;gap:6px}
+.sitebar .langs>*{min-width:36px;padding:2px 8px;text-align:center;border:1px solid rgba(128,128,128,.4);border-radius:99px;text-decoration:none}
+.sitebar .langs button{font:inherit;color:inherit;background:none;cursor:pointer}
+.sitebar .langs [aria-current],.sitebar .langs [aria-pressed="true"]{border-color:currentColor;border-width:2px;padding:1px 7px}
+</style>
+<nav class="sitebar" aria-label="Site"><a href="https://juanjuanvalencia-commits.github.io/" id="t-home">← All timelines</a><span class="langs" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="fr" lang="fr">FR</button></span></nav>
 <div class="wrap">
   <header class="mast">
     <div class="kicker"><span class="tricolore" aria-hidden="true"><i></i><i></i><i></i></span><span id="t-kicker"></span></div>
@@ -536,7 +545,8 @@ function renderStatic() {
   const withEv = DATA.weeks.filter(w => w.ev.length).length;
   document.getElementById("stats").innerHTML = `<span><b>${DATA.weeks.length}</b> ${L.weeks}</span><span><b>${DATA.events.length}</b> ${L.events}</span><span><b>${withEv}</b> ${L.withEv}</span><span><b>11</b> ${L.years}</span>`;
   document.getElementById("foot").innerHTML = L.foot.map(p => `<p>${p}</p>`).join("");
-  for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  document.getElementById("t-home").textContent = { en: "← All timelines", es: "← Todas las cronologías", fr: "← Toutes les chronologies" }[lang];
+  for (const b of document.querySelectorAll(".lang button, .sitebar .langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   document.getElementById("regkey").innerHTML = Object.entries(DATA.regimes).map(([k, r]) => `<span><i style="background:var(--r-${k})"></i>${pick(r, 2)}</span>`).join("");
   document.getElementById("cats").innerHTML = allCats.map(c => `<button type="button" class="chip" data-cat="${c}" aria-pressed="${activeCats.has(c)}" style="--cc:var(--c-${c})"><i></i>${L.cats[c]}</button>`).join("");
   const C = CAUSES[lang];
